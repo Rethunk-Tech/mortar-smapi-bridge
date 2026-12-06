@@ -13,6 +13,6 @@ C# SMAPI mod (net6.0) that lets Mortar send console commands: the SMAPI loader's
 
 `gate` is the offline gate ([HUMANS.md](HUMANS.md)). Nothing is merged on a red gate.
 
-## Gate budget
+## Gate
 
 `.gate.toml` makes the build restore with `--locked-mode` as CI does, so a drifted `packages.lock.json` fails locally too. A cold run is mostly NuGet restore. Build and test are chained because test runs `--no-build`, and nothing else repeats work.

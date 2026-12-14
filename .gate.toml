@@ -1,3 +1,5 @@
+inert = ["**/*.md", "LICENSE"]
+
 # A killed dotnet process leaves its debug pipes and diagnostic socket in TMPDIR, and reused MSBuild nodes outlive the
 # run, so every dotnet gate turns both off.
 

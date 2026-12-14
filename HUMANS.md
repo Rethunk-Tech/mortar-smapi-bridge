@@ -23,7 +23,7 @@ Install by copying `MortarSmapiBridge.dll` and `manifest.json` from `src/MortarS
 
 ## Versioning and release
 
-`<Version>` in `src/MortarSmapiBridge/MortarSmapiBridge.csproj` is the only place the version is written. It sets the assembly version and generates the shipped `manifest.json` from `manifest.template.json`. To release: bump `<Version>`, commit, tag `v<version>`. CI fails the release if the tag differs from `<Version>`, names the zip from it, and publishes GitHub-generated notes.
+`<Version>` in `src/MortarSmapiBridge/MortarSmapiBridge.csproj` is the only place the version is written. It sets the assembly version and generates the shipped `manifest.json` from `manifest.template.json`. To release: write the notes under `## [Unreleased]` in `CHANGELOG.md`, then `rgit release vX.Y.Z`: it dates the changelog, bumps `<Version>`, gates, pushes and tags with the changelog section as the annotation. CI fails the release if the tag differs from `<Version>`, names the zip from it, and publishes the annotation as the release notes.
 
 `MinimumApiVersion` is the lowest SMAPI whose internals the reflection lookup matches. SMAPI has no maximum-version field, so `ApiRange` in the mod accepts any SMAPI 4.x from 4.5.2 and turns the command channel off on other majors at startup; raise it only after re-verifying `SCore.RawCommandQueue` on the new major.
 

@@ -11,3 +11,7 @@ Run [`gate`](https://github.com/Rethunk-Tech/rethunk-gate-cli) from the repo roo
 - Conventional Commits: `type(scope): subject`, one logical change each.
 - Stage explicit paths only.
 - The body, when there is one, says why; the diff already says what.
+
+## Releases
+
+`rgit release vX.Y.Z` cuts a release from the `## [Unreleased]` section of `CHANGELOG.md`; see [`HUMANS.md`](HUMANS.md).

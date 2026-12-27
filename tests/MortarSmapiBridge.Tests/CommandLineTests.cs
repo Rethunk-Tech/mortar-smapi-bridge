@@ -69,11 +69,11 @@ public class CommandLineTests
     {
         using var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
-        Task<TcpClient> accept = listener.AcceptTcpClientAsync();
+        Task<TcpClient> accept = listener.AcceptTcpClientAsync(TestContext.Current.CancellationToken).AsTask();
         using var client = new TcpClient();
-        await client.ConnectAsync(IPAddress.Loopback, ((IPEndPoint)listener.LocalEndpoint).Port);
+        await client.ConnectAsync(IPAddress.Loopback, ((IPEndPoint)listener.LocalEndpoint).Port, TestContext.Current.CancellationToken);
         using TcpClient peer = await accept;
-        await client.GetStream().WriteAsync(payload);
+        await client.GetStream().WriteAsync(payload, TestContext.Current.CancellationToken);
         client.Close();
 
         string? line = await CommandLine.ReadLine(peer.GetStream(), max, CancellationToken.None);

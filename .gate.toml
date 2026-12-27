@@ -21,6 +21,6 @@ env = { DOTNET_EnableDiagnostics = "0", MSBUILDDISABLENODEREUSE = "1" }
 # The test project rather than the solution: same tests, one less project graph. It runs after the build it does not
 # do itself, so the dll under test is the one this run compiled.
 [gates.test]
-run = "dotnet test tests/MortarSmapiBridge.Tests/MortarSmapiBridge.Tests.csproj -c Release --no-build --no-restore"
+run = "dotnet test --project tests/MortarSmapiBridge.Tests/MortarSmapiBridge.Tests.csproj -c Release --no-build --no-restore"
 env = { DOTNET_EnableDiagnostics = "0", MSBUILDDISABLENODEREUSE = "1" }
 serial = true

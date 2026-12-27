@@ -64,7 +64,7 @@ public class BridgeServerTests
         using var server = new BridgeServer("secret", _ => { }, _ => { }, _ => null);
         server.Start();
         using var idle = new TcpClient();
-        await idle.ConnectAsync("127.0.0.1", server.Port);
+        await idle.ConnectAsync("127.0.0.1", server.Port, TestContext.Current.CancellationToken);
         using var timeout = new CancellationTokenSource(TimeSpan.FromMilliseconds(BridgeServer.TokenDeadlineMs + 1500));
         Assert.Equal(0, await idle.GetStream().ReadAsync(new byte[1], timeout.Token));
     }
@@ -79,12 +79,12 @@ public class BridgeServerTests
         for (int i = 0; i < BridgeServer.MaxInFlight; i++)
         {
             TcpClient client = new();
-            await client.ConnectAsync("127.0.0.1", server.Port);
+            await client.ConnectAsync("127.0.0.1", server.Port, TestContext.Current.CancellationToken);
             held.Add(client);
         }
 
         using var extra = new TcpClient();
-        await extra.ConnectAsync("127.0.0.1", server.Port);
+        await extra.ConnectAsync("127.0.0.1", server.Port, TestContext.Current.CancellationToken);
         using var timeout = new CancellationTokenSource(TimeSpan.FromMilliseconds(250));
         Assert.Equal(0, await extra.GetStream().ReadAsync(new byte[1], timeout.Token));
     }

@@ -30,6 +30,9 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
         with:
           dotnet-version: 10.0.x
+      - name: Install gate
+        uses: Rethunk-Tech/gh-actions/setup-gate@dcd8d1d8718ba599e0bf9a24d5745bc20e891c7d # v1.40
+
       # The runner's apt shellcheck lags (0.9.0 on Ubuntu 24.04), so CI pins the release developers run.
       # actionlint is not on the image; gate's workflows check uses it from PATH.
       # Downloads retry transient failures instead of failing the run on a GitHub 5xx or a dropped connection.
@@ -43,10 +46,7 @@ jobs:
           curl -fsSL --retry 18 --retry-delay 10 -o "$RUNNER_TEMP/actionlint.tar.gz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/bin" actionlint
-          # @latest would let the gate binary change under the same workflow SHA.
-          GOTOOLCHAIN=auto go install github.com/Rethunk-Tech/rethunk-gate-cli/cmd/gate@v0.13.0
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       # gate runs `canon verify` when canon is on PATH, as it does locally.
       - uses: Rethunk-Tech/gh-actions/setup-canon@f0d929d6021298eb90360c8630c208e854957def # v1.39
       - run: gate

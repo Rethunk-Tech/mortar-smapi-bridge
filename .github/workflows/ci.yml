@@ -2,9 +2,11 @@ name: ci
 
 on:
   push:
+    paths-ignore: ["**.md"]
     branches: [main]
     tags: ["v*"]
   pull_request:
+    paths-ignore: ["**.md"]
     branches: [main]
 
 permissions:

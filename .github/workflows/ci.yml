@@ -48,7 +48,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/bin" actionlint
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       # gate runs `canon verify` when canon is on PATH, as it does locally.
-      - uses: Rethunk-Tech/gh-actions/setup-canon@f0d929d6021298eb90360c8630c208e854957def # v1.39
+      - uses: Rethunk-Tech/gh-actions/setup-canon@dcd8d1d8718ba599e0bf9a24d5745bc20e891c7d # v1.40
       - run: gate
       - name: Keep the build for the release job
         if: startsWith(github.ref, 'refs/tags/v')
